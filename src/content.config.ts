@@ -37,4 +37,29 @@ const members = defineCollection({
   }),
 });
 
-export const collections = { recaps, members };
+// One file per trade, created by `npm run sync-trades`. The generated frontmatter is the
+// trade itself; YOU add the markdown body (initial reaction), an optional `verdict`, and
+// dated `updates` as the season goes on.
+const trades = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/trades' }),
+  schema: z.object({
+    transactionId: z.string(),
+    season: z.number().int(),
+    week: z.number().int(),
+    date: z.coerce.date(),
+    teams: z.array(
+      z.object({
+        rosterId: z.number().int(),
+        team: z.string(),
+        manager: z.string().optional(),
+        receives: z.array(z.object({ name: z.string(), pos: z.string().optional(), nfl: z.string().optional() })),
+        picks: z.array(z.string()).default([]),
+        faab: z.number().optional(),
+      }),
+    ),
+    verdict: z.string().optional(),
+    updates: z.array(z.object({ date: z.coerce.date(), note: z.string() })).default([]),
+  }),
+});
+
+export const collections = { recaps, members, trades };

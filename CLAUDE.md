@@ -18,8 +18,15 @@ Blog-style Astro site for weekly fantasy football recaps from a Sleeper league. 
 - `src/pages/recaps/index.astro` — recap list at `/recaps/`, grouped by season, newest first (`src/pages/index.astro` just redirects `/` there)
 - `src/pages/recaps/[...id].astro` — post page with prev/next
 - `src/content/members/*.md` — one file per league member (frontmatter: `name`, `sleeperHandle?`, `teamName?`, `active`, `commissioner`, `joined`, `seasons[]` with `year`/`record?`/`highlights?`/`result?`/`champion`; markdown body = bio). Rendered by `src/pages/members.astro`. Add a season entry each year; set `active: false` for people who leave.
+- `src/content/trades/*.md` — one file per league trade, rendered by `src/pages/trades.astro` (`/trades/`). **Generated** by `npm run sync-trades` from Sleeper's public API (league id `1373043722505187328`, follows `previous_league_id` back through past seasons; see `scripts/sync-trades.mjs`). The sync only creates files for NEW trades and never overwrites existing ones. Frontmatter holds the trade itself (`teams[].receives`, `picks`, `faab`); the author's writing goes in: the **markdown body is the initial reaction**, optional `verdict` is a one-liner on the card, and `updates: [{date, note}]` is the dated "how it looks now" timeline. Trades with an empty body show "No take yet."
 - `src/layouts/Base.astro` — shell, header/footer, site name ("KFL") and nav
 - `.github/workflows/deploy.yml` — builds and deploys to Pages
+
+## Trades workflow
+1. `npm run sync-trades` pulls new trades (needs network access to `api.sleeper.app`; in the Claude Code cloud sandbox prefix with `NODE_USE_ENV_PROXY=1`).
+2. Open the new file(s) in `src/content/trades/`, write the initial reaction under the frontmatter, optionally set `verdict`.
+3. As the season goes on, append to `updates:` with a date and note. Don't edit the generated `teams` data.
+4. Each new season Sleeper issues a new league id: update `DEFAULT_LEAGUE` in the script.
 
 ## Conventions
 - Filenames: `YYYY-week-NN.md` (season year, zero-padded week). The filename is the URL slug.

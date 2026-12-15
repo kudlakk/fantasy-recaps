@@ -6,7 +6,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "new": "node scripts/new-recap.mjs",
-    "astro": "astro"
+    "astro": "astro",
+    "sync-trades": "node scripts/sync-trades.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",

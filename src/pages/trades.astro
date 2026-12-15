@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const all = await getCollection('trades');
+const trades = all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || b.data.week - a.data.week);
+const rendered = await Promise.all(trades.map(async (t) => ({ t, Content: (await render(t)).Content })));
+
+const seasons = [...new Set(trades.map((t) => t.data.season))].sort((a, b) => b - a);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Trades" description="Every league trade, with initial reactions and how they've aged.">
+  <h1>Trade History</h1>
+  <p class="lede">Every trade in the league, with my initial reaction and how it looks as the season goes on.</p>
+  {trades.length === 0 && <p>No trades yet.</p>}
+  {seasons.map((season) => (
+    <section>
+      <h2>{season} season</h2>
+      <div class="trades">
+        {rendered.filter(({ t }) => t.data.season === season).map(({ t, Content }) => (
+          <article class="trade" id={`trade-${t.data.transactionId}`}>
+            <header>
+              <span class="badge badge-accent">Week {t.data.week}</span>
+              <time>{fmt(t.data.date)}</time>
+            </header>
+            <h3 class="trade-title">{t.data.teams.map((x) => x.team).join(' ⇄ ')}</h3>
+            <div class="sides">
+              {t.data.teams.map((side) => (
+                <div class="side">
+                  <p class="side-label">{side.team} <span>receives</span></p>
+                  <ul>
+                    {side.receives.map((p) => (
+                      <li>
+                        <strong>{p.name}</strong>
+                        {(p.pos || p.nfl) && <span class="meta">{[p.pos, p.nfl].filter(Boolean).join(' · ')}</span>}
+                      </li>
+                    ))}
+                    {side.picks.map((pk) => (<li><strong>{pk}</strong><span class="meta">Pick</span></li>))}
+                    {side.faab && (<li><strong>${side.faab} FAAB</strong></li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            {t.data.verdict && <p class="verdict">⚖️ {t.data.verdict}</p>}
+            <div class="take">
+              <p class="take-label">Initial reaction</p>
+              {t.body?.trim()
+                ? <div class="prose"><Content /></div>
+                : <p class="pending">No take yet.</p>}
+            </div>
+            {t.data.updates.length > 0 && (
+              <ol class="timeline">
+                {t.data.updates
+                  .slice()
+                  .sort((a, b) => a.date.valueOf() - b.date.valueOf())
+                  .map((u) => (
+                    <li><time>{fmt(u.date)}</time><p>{u.note}</p></li>
+                  ))}
+              </ol>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>
