@@ -15,7 +15,7 @@ Blog-style Astro site for weekly fantasy football recaps from a Sleeper league. 
 ## Layout
 - `src/content/recaps/*.md` — one file per weekly recap. **This is where all content lives.**
 - `src/content.config.ts` — frontmatter schema: `title`, `week` (1–18), `season`, `date`, `summary?`, `draft` (default false)
-- `src/pages/index.astro` — recap list grouped by season, newest first
+- `src/pages/recaps/index.astro` — recap list at `/recaps/`, grouped by season, newest first (`src/pages/index.astro` just redirects `/` there)
 - `src/pages/recaps/[...id].astro` — post page with prev/next
 - `src/content/members/*.md` — one file per league member (frontmatter: `name`, `sleeperHandle?`, `teamName?`, `active`, `commissioner`, `joined`, `seasons[]` with `year`/`record?`/`highlights?`/`result?`/`champion`; markdown body = bio). Rendered by `src/pages/members.astro`. Add a season entry each year; set `active: false` for people who leave.
 - `src/layouts/Base.astro` — shell, header/footer, site name ("KFL") and nav
