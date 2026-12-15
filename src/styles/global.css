@@ -1,0 +1,30 @@
+:root {
+  --bg: #fafaf7; --fg: #1d1d1b; --muted: #6b6b66; --accent: #1f6b3a; --border: #e3e3dc; --card: #fff;
+  --max: 42rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121512; --fg: #ececE6; --muted: #9a9a92; --accent: #5fd08a; --border: #2a2e2a; --card: #1a1e1a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+a { color: var(--accent); }
+.site-header, main, .site-footer { max-width: var(--max); margin: 0 auto; padding: 1rem 1.25rem; }
+.site-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+.site-header nav a { margin-left: 1rem; color: var(--muted); text-decoration: none; }
+.brand { font-weight: 700; text-decoration: none; color: var(--fg); }
+.site-footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); margin-top: 3rem; }
+h1 { line-height: 1.2; }
+.eyebrow { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 0; }
+.recap-list { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.recap-list a { display: grid; grid-template-columns: auto 1fr auto; gap: .25rem .75rem; padding: .85rem 1rem; background: var(--card); border: 1px solid var(--border); border-radius: .6rem; text-decoration: none; color: var(--fg); }
+.recap-list a:hover { border-color: var(--accent); }
+.recap-list .week { color: var(--accent); font-weight: 700; }
+.recap-list time { color: var(--muted); font-size: .85rem; }
+.recap-list .summary { grid-column: 1 / -1; color: var(--muted); font-size: .92rem; }
+.prose h2, .prose h3 { margin-top: 2rem; line-height: 1.25; }
+.prose blockquote { margin: 1rem 0; padding: .1rem 1rem; border-left: 3px solid var(--accent); color: var(--muted); }
+.prose table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--border); padding: .4rem .6rem; text-align: left; }
+.prose code { background: var(--card); padding: .1em .35em; border-radius: .25rem; }
+.prose img { max-width: 100%; height: auto; }
+.pager { display: flex; justify-content: space-between; margin-top: 2.5rem; }
