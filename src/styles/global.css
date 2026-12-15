@@ -97,3 +97,26 @@ section > h2 {
   border-radius: 999px; font-weight: 600; font-size: .85rem;
 }
 .pager a:hover { border-color: var(--accent); text-decoration: none; }
+
+/* Members */
+.members { display: grid; gap: 1.25rem; }
+.member { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; }
+.member header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.member h2 { margin: 0; font-size: 1.4rem; }
+.badges { display: flex; flex-wrap: wrap; gap: .4rem; }
+.badge {
+  padding: .2rem .65rem; border-radius: 999px; background: var(--bg); color: var(--muted);
+  font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+}
+.badge-active { color: #4ade80; }
+.badge-accent { color: var(--accent); }
+.badge-gold { color: #fbbf24; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin: 1rem 0; }
+.facts div { display: grid; }
+.facts dt { color: var(--muted); font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+.facts dd { margin: 0; color: var(--fg); font-weight: 600; }
+.history { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .92rem; }
+.history th { color: var(--muted); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; text-align: left; }
+.history th, .history td { padding: .55rem .5rem; border-bottom: 1px solid var(--border); text-align: left; }
+.history .champ { color: #fbbf24; }
+@media (max-width: 560px) { .history { display: block; overflow-x: auto; } }

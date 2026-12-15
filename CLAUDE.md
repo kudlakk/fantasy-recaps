@@ -1,4 +1,4 @@
-# League Recaps
+# KFL Recaps
 
 Blog-style Astro site for weekly fantasy football recaps from a Sleeper league. Each recap was originally a Discord message (markdown); now it's a post here, and the link gets shared with the league. Deployed to GitHub Pages on every push to `main`.
 
@@ -17,7 +17,8 @@ Blog-style Astro site for weekly fantasy football recaps from a Sleeper league. 
 - `src/content.config.ts` — frontmatter schema: `title`, `week` (1–18), `season`, `date`, `summary?`, `draft` (default false)
 - `src/pages/index.astro` — recap list grouped by season, newest first
 - `src/pages/recaps/[...id].astro` — post page with prev/next
-- `src/layouts/Base.astro` — shell, header/footer, site name
+- `src/content/members/*.md` — one file per league member (frontmatter: `name`, `sleeperHandle?`, `teamName?`, `active`, `commissioner`, `joined`, `seasons[]` with `year`/`record?`/`highlights?`/`result?`/`champion`; markdown body = bio). Rendered by `src/pages/members.astro`. Add a season entry each year; set `active: false` for people who leave.
+- `src/layouts/Base.astro` — shell, header/footer, site name ("KFL") and nav
 - `.github/workflows/deploy.yml` — builds and deploys to Pages
 
 ## Conventions

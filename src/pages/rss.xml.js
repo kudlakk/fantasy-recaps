@@ -7,7 +7,7 @@ export async function GET(context) {
   );
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return rss({
-    title: 'League Recaps',
+    title: 'KFL Recaps',
     description: 'Weekly fantasy football recaps.',
     site: context.site,
     items: recaps.map((r) => ({

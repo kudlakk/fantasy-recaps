@@ -13,4 +13,28 @@ const recaps = defineCollection({
   }),
 });
 
-export const collections = { recaps };
+const members = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/members' }),
+  schema: z.object({
+    name: z.string(),
+    sleeperHandle: z.string().optional(), // Sleeper username
+    teamName: z.string().optional(), // current team name
+    active: z.boolean().default(true),
+    commissioner: z.boolean().default(false),
+    joined: z.number().int(), // first season in the league
+    // Past performance, one entry per season played
+    seasons: z
+      .array(
+        z.object({
+          year: z.number().int(),
+          record: z.string().optional(), // e.g. "12-2"
+          highlights: z.string().optional(), // e.g. "Most PF in the league"
+          result: z.string().optional(), // e.g. "Champion"
+          champion: z.boolean().default(false),
+        }),
+      )
+      .default([]),
+  }),
+});
+
+export const collections = { recaps, members };

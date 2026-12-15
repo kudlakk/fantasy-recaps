@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const all = await getCollection('members');
+// Active members first, then alphabetical.
+const members = all.sort(
+  (a, b) => Number(b.data.active) - Number(a.data.active) || a.data.name.localeCompare(b.data.name),
+);
+const seasonsPlayed = (m: (typeof members)[number]) =>
+  m.data.seasons.map((s) => s.year).sort((a, b) => a - b).join(', ');
+---
+<Base title="Members" description="Everyone in the league: bios, seasons played, and past performance.">
+  <h1>Members</h1>
+  {members.length === 0 && <p>No members yet.</p>}
+  <div class="members">
+    {members.map(async (m) => {
+      const { Content } = await render(m);
+      const titles = m.data.seasons.filter((s) => s.champion).length;
+      return (
+        <article class="member" id={m.id}>
+          <header>
+            <h2>{m.data.name}</h2>
+            <div class="badges">
+              {m.data.commissioner && <span class="badge badge-accent">Commissioner</span>}
+              <span class={`badge ${m.data.active ? 'badge-active' : ''}`}>{m.data.active ? 'Active' : 'Inactive'}</span>
+              {titles > 0 && <span class="badge badge-gold">🏆 {titles}x Champion</span>}
+            </div>
+          </header>
+          <dl class="facts">
+            {m.data.teamName && (<div><dt>Team</dt><dd>{m.data.teamName}</dd></div>)}
+            {m.data.sleeperHandle && (<div><dt>Sleeper</dt><dd>@{m.data.sleeperHandle}</dd></div>)}
+            <div><dt>Joined</dt><dd>{m.data.joined}</dd></div>
+            <div><dt>Seasons</dt><dd>{seasonsPlayed(m)}</dd></div>
+          </dl>
+          <div class="prose"><Content /></div>
+          {m.data.seasons.length > 0 && (
+            <table class="history">
+              <thead><tr><th>Season</th><th>Record</th><th>Notes</th><th>Result</th></tr></thead>
+              <tbody>
+                {m.data.seasons.map((s) => (
+                  <tr>
+                    <td>{s.year}</td>
+                    <td>{s.record ?? '—'}</td>
+                    <td>{s.highlights ?? '—'}</td>
+                    <td>{s.champion ? <strong class="champ">🏆 {s.result}</strong> : (s.result ?? '—')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </article>
+      );
+    })}
+  </div>
+</Base>
