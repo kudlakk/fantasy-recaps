@@ -3,7 +3,7 @@
 Blog-style Astro site for weekly fantasy football recaps from a Sleeper league. Each recap was originally a Discord message (markdown); now it's a post here, and the link gets shared with the league. Deployed to GitHub Pages on every push to `main`.
 
 ## Stack
-- Astro (static output), TypeScript, plain CSS (`src/styles/global.css`, light/dark via `prefers-color-scheme`)
+- Astro (static output), TypeScript, plain CSS in `src/styles/global.css` (dark navy theme styled after Sleeper; colors are CSS variables at the top)
 - `@astrojs/rss` (feed at `/rss.xml`), `@astrojs/sitemap`
 - Node 22+
 

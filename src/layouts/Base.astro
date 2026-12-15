@@ -16,6 +16,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <link rel="alternate" type="application/rss+xml" title={siteName} href={`${base}/rss.xml`} />
+    <meta name="theme-color" content="#0b111d" />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
   </head>
   <body>
@@ -27,6 +28,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </nav>
     </header>
     <main><slot /></main>
-    <footer class="site-footer">Posted weekly. Talk trash responsibly.</footer>
+    <footer class="site-footer">Posted weekly · Talk trash responsibly</footer>
   </body>
 </html>
