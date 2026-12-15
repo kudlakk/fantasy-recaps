@@ -31,4 +31,4 @@ Blog-style Astro site for weekly fantasy football recaps from a Sleeper league. 
 Push to `main` → GitHub Actions builds with `SITE=https://<owner>.github.io`, `BASE=/<repo>` → Pages. One-time repo setting: Settings → Pages → Source = **GitHub Actions**. For a custom domain, set `SITE` to it, `BASE` to `/`, and add `public/CNAME`.
 
 ## Backfilling existing recaps
-`src/content/recaps/2025-week-01.md` is a placeholder sample — delete it once real posts exist. To import old Discord messages, paste each into a new file via `npm run new`, then clean up per the conventions above.
+Week 13 of 2026 is the first imported recap (screenshots live in `src/content/recaps/images/`, referenced with relative `./images/...` paths so Astro optimizes them). To import old Discord messages, paste each into a new file via `npm run new`, then clean up per the conventions above.
