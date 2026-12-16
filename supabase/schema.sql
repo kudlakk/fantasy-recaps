@@ -14,6 +14,8 @@ alter table public.reactions enable row level security;
 -- so the only way to change data is the react() function below.
 drop policy if exists "anyone can read reactions" on public.reactions;
 create policy "anyone can read reactions" on public.reactions for select using (true);
+-- Newer Supabase projects don't grant table access to the public API roles automatically.
+grant select on public.reactions to anon, authenticated;
 
 -- Add (+1) or remove (-1) one reaction. Only allowed emoji and page ids are accepted.
 create or replace function public.react(p_page text, p_emoji text, p_delta integer default 1)
