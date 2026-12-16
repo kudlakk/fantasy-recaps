@@ -6,3 +6,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <h1>Fumbled.</h1>
   <p>That page doesn't exist. <a href={`${base}/recaps/`}>Back to the recaps</a>.</p>
 </Base>
+
+<script is:inline>
+  // Old addresses from when the site lived at kudlakk.github.io/kfl/ (e.g. /kfl/recaps/):
+  // drop the /kfl prefix and forward to the real page.
+  var m = location.pathname.match(/^\/kfl(\/.*)?$/);
+  if (m) location.replace((m[1] || '/') + location.search + location.hash);
+</script>
