@@ -1,0 +1,68 @@
+---
+// Emoji reactions backed by Supabase (see supabase/schema.sql + CLAUDE.md).
+// Renders nothing until src/data/supabase.json is filled in.
+import config from '../data/supabase.json';
+interface Props { pageId: string }
+const { pageId } = Astro.props;
+const EMOJI = ['🔥', '😂', '💀', '👏', '💩'];
+const enabled = Boolean(config.url && config.anonKey);
+---
+{enabled && (
+  <section class="reactions" data-page={pageId} data-url={config.url} data-key={config.anonKey} aria-label="Reactions">
+    {EMOJI.map((e) => (
+      <button type="button" class="reaction" data-emoji={e} aria-pressed="false">
+        <span class="emoji">{e}</span><span class="n">0</span>
+      </button>
+    ))}
+  </section>
+)}
+
+<script>
+  // Counts live in Supabase; "which ones I clicked" lives in this browser's localStorage,
+  // which is how we keep it to one of each emoji per visitor (no logins).
+  document.querySelectorAll<HTMLElement>('.reactions').forEach((root) => {
+    const { page, url, key } = root.dataset as { page: string; url: string; key: string };
+    const headers = { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
+    const storeKey = `kfl-reacted:${page}`;
+    const mine = new Set<string>(JSON.parse(localStorage.getItem(storeKey) || '[]'));
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.reaction')];
+    const counts: Record<string, number> = {};
+
+    const paint = () => buttons.forEach((b) => {
+      const e = b.dataset.emoji!;
+      b.querySelector('.n')!.textContent = String(counts[e] ?? 0);
+      b.setAttribute('aria-pressed', String(mine.has(e)));
+      b.classList.toggle('mine', mine.has(e));
+    });
+    paint();
+
+    fetch(`${url}/rest/v1/reactions?page_id=eq.${encodeURIComponent(page)}&select=emoji,count`, { headers })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows: { emoji: string; count: number }[]) => {
+        rows.forEach((r) => (counts[r.emoji] = r.count));
+        paint();
+      })
+      .catch(() => {});
+
+    buttons.forEach((b) => b.addEventListener('click', async () => {
+      const e = b.dataset.emoji!;
+      const delta = mine.has(e) ? -1 : 1;
+      // optimistic update, roll back if the request fails
+      delta === 1 ? mine.add(e) : mine.delete(e);
+      counts[e] = Math.max((counts[e] ?? 0) + delta, 0);
+      localStorage.setItem(storeKey, JSON.stringify([...mine]));
+      paint();
+      try {
+        const res = await fetch(`${url}/rest/v1/rpc/react`, {
+          method: 'POST', headers, body: JSON.stringify({ p_page: page, p_emoji: e, p_delta: delta }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+      } catch {
+        delta === 1 ? mine.delete(e) : mine.add(e);
+        counts[e] = Math.max((counts[e] ?? 0) - delta, 0);
+        localStorage.setItem(storeKey, JSON.stringify([...mine]));
+        paint();
+      }
+    }));
+  });
+</script>
