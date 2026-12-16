@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Reactions from '../components/Reactions.astro';
 
 const all = await getCollection('trades');
 const trades = all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || b.data.week - a.data.week);
@@ -48,6 +49,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'n
                 ? <div class="prose"><Content /></div>
                 : <p class="pending">No take yet.</p>}
             </div>
+            <Reactions pageId={`trade:${t.data.transactionId}`} />
             {t.data.updates.length > 0 && (
               <ol class="timeline">
                 {t.data.updates
