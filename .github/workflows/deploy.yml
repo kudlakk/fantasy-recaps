@@ -26,8 +26,9 @@ jobs:
       - run: npm ci
       - name: Build
         env:
-          SITE: https://${{ github.repository_owner }}.github.io
-          BASE: /${{ github.event.repository.name }}
+          # Custom domain (set in Settings -> Pages): site is served from the root.
+          SITE: https://fantasy.kryzstof.com
+          BASE: /
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

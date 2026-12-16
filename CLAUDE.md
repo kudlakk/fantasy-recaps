@@ -31,13 +31,13 @@ Blog-style Astro site for weekly fantasy football recaps from a Sleeper league. 
 
 ## Conventions
 - Filenames: `YYYY-week-NN.md` (season year, zero-padded week). The filename is the URL slug.
-- **Never hardcode absolute paths.** Site is served under a base path (`/<repo-name>`), so build links with `import.meta.env.BASE_URL`. The workflow sets `SITE` and `BASE` env vars; `astro.config.mjs` reads them.
+- **Never hardcode absolute paths.** Build links with `import.meta.env.BASE_URL`. The workflow sets `SITE` and `BASE` env vars; `astro.config.mjs` reads them.
 - Content is Markdown and should stay close to the original Discord text. When converting a Discord message: keep bold/italic/lists/quotes as-is; convert Discord-only syntax (`<@id>` mentions, `:emoji:` shortcodes, `<t:...>` timestamps, spoiler `||text||`) to plain text or Unicode emoji; use real `## ` headings instead of bold lines when a message has sections; add a `summary` one-liner (used on the index and link previews).
 - Set `date` to the day the recap was originally posted.
 - Drafts (`draft: true`) are hidden from production builds, the index, and RSS.
 
 ## Deploy
-Live at `https://kudlakk.github.io/kfl/` (repo: `kudlakk/kfl`). Push to `main` → GitHub Actions builds with `SITE=https://<owner>.github.io`, `BASE=/<repo>` → Pages. One-time repo setting: Settings → Pages → Source = **GitHub Actions**. For a custom domain, set `SITE` to it, `BASE` to `/`, and add `public/CNAME`.
+Live at `https://fantasy.kryzstof.com/` (custom domain on GitHub Pages; repo `kudlakk/kfl`). Push to `main` → GitHub Actions builds with `SITE=https://fantasy.kryzstof.com`, `BASE=/` (set in `.github/workflows/deploy.yml`) → Pages. Because the site is at the domain root, links still use `import.meta.env.BASE_URL` but it resolves to `/`. `public/CNAME` pins the domain. If the custom domain is ever removed, change `SITE`/`BASE` back to `https://kudlakk.github.io` and `/kfl`. One-time repo setting: Settings → Pages → Source = **GitHub Actions**.
 
 ## Backfilling existing recaps
 Week 13 of 2026 is the first imported recap (screenshots live in `src/content/recaps/images/`, referenced with relative `./images/...` paths so Astro optimizes them). To import old Discord messages, paste each into a new file via `npm run new`, then clean up per the conventions above.
